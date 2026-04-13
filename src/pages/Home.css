@@ -1,0 +1,297 @@
+/* ── Google Fonts ── */
+@import url("https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500&display=swap");
+
+/* ── CSS Variables ── */
+:root {
+  --bg-deep: #06040f;
+  --bg-mid: #0d0820;
+  --bg-card: #110d24;
+  --accent-gold: #d4a843;
+  --accent-saf: #e8612a;
+  --accent-teal: #3ecfb2;
+  --text-primary: #f0e6c8;
+  --text-muted: #8a7fa8;
+  --border: rgba(212, 168, 67, 0.18);
+  --radius: 14px;
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Base ── */
+.home {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: "Raleway", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════
+   HERO
+══════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2.5rem 4rem;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 30%,
+    #1a0d38 0%,
+    var(--bg-deep) 70%
+  );
+}
+
+/* Twinkling stars */
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  opacity: 0.6;
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1.3);
+  }
+}
+
+/* Hero content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 700px;
+  animation: fadeUp 1s ease both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-eyebrow {
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  letter-spacing: 5px;
+  color: var(--accent-teal);
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+}
+.hero-title {
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 1.2rem;
+  animation: fadeUp 1s 0.15s ease both;
+}
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--accent-gold) 0%,
+    var(--accent-saf) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 2.2rem;
+  animation: fadeUp 1s 0.3s ease both;
+}
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 1s 0.45s ease both;
+}
+.btn-primary {
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: 1rem;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-saf));
+  color: #0d0820;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(212, 168, 67, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(212, 168, 67, 0.45);
+}
+.btn-secondary {
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: 1rem;
+  color: var(--accent-gold);
+  border: 1.5px solid var(--accent-gold);
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.btn-secondary:hover {
+  background: rgba(212, 168, 67, 0.12);
+}
+
+/* Mandala decoration */
+.hero-mandala {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.18;
+}
+.mandala-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-gold);
+}
+.ring-1 {
+  width: 320px;
+  height: 320px;
+  animation: spin-slow 30s linear infinite;
+}
+.ring-2 {
+  width: 220px;
+  height: 220px;
+  border-style: dashed;
+  animation: spin-slow 20s linear infinite reverse;
+}
+.ring-3 {
+  width: 120px;
+  height: 120px;
+  animation: spin-slow 12s linear infinite;
+}
+.mandala-om {
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: 4rem;
+  color: var(--accent-gold);
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════
+   FEATURES
+══════════════════════════════════ */
+.features {
+  padding: 5rem 2.5rem;
+  background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+}
+.section-title {
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: 2rem;
+  text-align: center;
+  color: var(--accent-gold);
+  margin-bottom: 3rem;
+  letter-spacing: 2px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.6rem;
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(212, 168, 67, 0.06) 0%,
+    transparent 70%
+  );
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 168, 67, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+.card-featured {
+  border-color: rgba(212, 168, 67, 0.5);
+  background: linear-gradient(145deg, #1a1030 0%, #110d24 100%);
+}
+.card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+.card h3 {
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 0.7rem;
+}
+.card p {
+  font-family: "Tiro Devanagari Sanskrit", serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.4rem;
+}
+.card-link {
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+  text-decoration: none;
+  transition: letter-spacing 0.2s;
+}
+.card-link:hover {
+  letter-spacing: 3px;
+}
