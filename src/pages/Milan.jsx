@@ -624,6 +624,158 @@ export default function Milan() {
                 </table>
               </div>
             </div>
+
+            {/* ── Koota Points + Guna Milan Importance tables ── */}
+            <div
+              style={{
+                display: "flex",
+                gap: "1.5rem",
+                flexWrap: "wrap",
+                marginTop: "2rem",
+              }}
+            >
+              {/* अष्टकूट अधिकतम गुण */}
+              <div style={{ flex: "1 1 260px" }}>
+                <h3
+                  style={{
+                    color: "#f0c060",
+                    marginBottom: "0.6rem",
+                    fontSize: "1rem",
+                    letterSpacing: "0.03em",
+                  }}
+                >
+                  अष्टकूट गुण तालिका{" "}
+                  <span style={{ color: "#aaa", fontSize: "0.82rem" }}>
+                    (जम्मा ३६)
+                  </span>
+                </h3>
+                <table className="milan-table garuda-table">
+                  <thead>
+                    <tr>
+                      <th className="th-label" style={{ color: "#e8c97a" }}>
+                        कूट
+                      </th>
+                      <th className="th-naksha" style={{ color: "#7ecfff" }}>
+                        अधिकतम गुण
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      { koot: "वर्ण", max: 1 },
+                      { koot: "वश्य/वाश्य", max: 2 },
+                      { koot: "तारा/दिना", max: 3 },
+                      { koot: "योनि", max: 4 },
+                      { koot: "ग्रहमैत्री/राशिपति", max: 5 },
+                      { koot: "गण", max: 6 },
+                      { koot: "राशि/भकूट", max: 7 },
+                      { koot: "नाडी", max: 8 },
+                      { koot: "जम्मा", max: 36, total: true },
+                    ].map(({ koot, max, total }, i) => (
+                      <tr
+                        key={i}
+                        className={
+                          total
+                            ? "row-highlight"
+                            : i % 2 === 0
+                              ? "row-accent"
+                              : ""
+                        }
+                      >
+                        <td
+                          className="td-label"
+                          style={{
+                            color: total ? "#f0c060" : "#ccc",
+                            fontWeight: total ? "bold" : "normal",
+                          }}
+                        >
+                          {koot}
+                        </td>
+                        <td
+                          className="td-val"
+                          style={{
+                            fontWeight: "bold",
+                            fontSize: "1.05rem",
+                            color: total ? "#f0c060" : "#6dff9e",
+                          }}
+                        >
+                          {max}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* गुण मिलान महत्त्व */}
+              <div style={{ flex: "2 1 320px" }}>
+                <h3
+                  style={{
+                    color: "#f0c060",
+                    marginBottom: "0.6rem",
+                    fontSize: "1rem",
+                    letterSpacing: "0.03em",
+                  }}
+                >
+                  गुण मिलानको महत्त्व
+                </h3>
+                <table className="milan-table garuda-table">
+                  <thead>
+                    <tr>
+                      <th className="th-naksha" style={{ color: "#7ecfff" }}>
+                        प्राप्त गुण
+                      </th>
+                      <th className="th-naksha" style={{ color: "#7ecfff" }}>
+                        फलादेश
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      {
+                        range: "१८ भन्दा कम",
+                        result: "विवाहको लागि उचित मानिँदैन",
+                        color: "#ff5c5c",
+                      },
+                      {
+                        range: "१८ देखि २४",
+                        result: "सामान्य, स्वीकार्य मिलान — विवाहको लागि उचित",
+                        color: "#ffe066",
+                      },
+                      {
+                        range: "२४ देखि ३२",
+                        result: "उत्तम, सफल विवाह",
+                        color: "#6dff9e",
+                      },
+                      {
+                        range: "३२ देखि ३६",
+                        result: "उत्कृष्ट मिलान",
+                        color: "#7ecfff",
+                      },
+                    ].map(({ range, result, color }, i) => (
+                      <tr
+                        key={i}
+                        className={i % 2 === 0 ? "row-accent" : "row-highlight"}
+                      >
+                        <td
+                          className="td-val"
+                          style={{
+                            fontWeight: "bold",
+                            color,
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {range}
+                        </td>
+                        <td className="td-val" style={{ color: "#ddd" }}>
+                          {result}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </>
         )}
 

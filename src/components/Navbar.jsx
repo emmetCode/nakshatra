@@ -1,18 +1,44 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import "./Navbar.css";
+import DateConverter from "@remotemerge/nepali-date-converter";
 
 export default function Home() {
   const [todayBS, setTodayBS] = React.useState("");
 
   React.useEffect(() => {
     // Nepali date using Intl API
-    const date = new Intl.DateTimeFormat("ne-NP", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }).format(new Date());
-    setTodayBS(date);
+    const now = new Date();
+    const adDate = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+
+    // 2. Convert to BS
+    // Output format: { year: 2083, month: 1, date: 1, day: 'Monday' }
+    const bsDate = new DateConverter(adDate).toBs();
+
+    // 3. Format it for your UI
+    // You can use helper arrays for Nepali month names
+    const nepaliMonths = [
+      "बैशाख",
+      "जेठ",
+      "असार",
+      "साउन",
+      "भदौ",
+      "असोज",
+      "कात्तिक",
+      "मंसिर",
+      "पुष",
+      "माघ",
+      "फागुन",
+      "चैत",
+    ];
+
+    // Helper to convert English digits to Nepali digits
+    const toNepaliDigits = (num) =>
+      num.toString().replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
+
+    const formattedDate = `${toNepaliDigits(bsDate.year)} ${nepaliMonths[bsDate.month - 1]} ${toNepaliDigits(bsDate.date)}`;
+
+    setTodayBS(formattedDate);
   }, []);
   return (
     <div className="home">
