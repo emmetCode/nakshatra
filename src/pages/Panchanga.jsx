@@ -32,22 +32,33 @@ export default function Panchanga() {
         <h1 className="panchanga-title">पञ्चाङ्ग</h1>
         <p className="panchanga-sub">आजको तिथि, वार, नक्षत्र, योग र करण</p>
         <div className="panchanga-widget">
-          <iframe
-            src="https://www.ashesh.com.np/panchang/widget.php?header_title=Nepali Panchang&header_color=e6e5e2&api=311146q432"
-            frameBorder="0"
-            scrolling="no"
-            marginWidth="0"
-            marginHeight="0"
-            style={{
-              border: "none",
-              overflow: "hidden",
-              width: "100%",
-              height: "365px",
-              borderRadius: "10px",
-            }}
-            allowTransparency="true"
-            title="Nepali Panchang"
-          />
+          <div
+            className="panchanga-embed-scroll"
+            role="region"
+            aria-label="Panchang widget; scroll horizontally to access all controls"
+            tabIndex={0}
+          >
+            <iframe
+              className="panchanga-embed-frame"
+              src="https://www.ashesh.com.np/panchang/widget.php?header_title=Nepali Panchang&header_color=e6e5e2&api=311146q432"
+              frameBorder="0"
+              scrolling="no"
+              marginWidth="0"
+              marginHeight="0"
+              style={{
+                border: "none",
+                overflow: "hidden",
+                width: "100%",
+                height: "365px",
+                borderRadius: "10px",
+              }}
+              allowTransparency="true"
+              title="Nepali Panchang"
+            />
+          </div>
+          <p className="panchanga-scroll-hint">
+            मिति छान्न पूरा पात्रो दायाँ-बायाँ सार्नुहोस्
+          </p>
           <span className="panchanga-credit">
             ©{" "}
             <a
